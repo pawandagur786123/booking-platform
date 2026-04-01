@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Service Overview</title>
+  <style>
+    :root {
+      --bg: #f4efe7;
+      --panel: #fffaf2;
+      --ink: #1f1f1c;
+      --muted: #5c5a54;
+      --line: #d8cab6;
+      --accent: #a64b2a;
+      --accent-soft: #f3d8c6;
+      --good: #2f6b4f;
+      --warn: #8b5a10;
+      --shadow: 0 18px 40px rgba(76, 54, 28, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(166, 75, 42, 0.18), transparent 24rem),
+        linear-gradient(180deg, #f9f4ed 0%, var(--bg) 100%);
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    .hero {
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 242, 0.88);
+      box-shadow: var(--shadow);
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      line-height: 1.1;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4.8rem);
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .eyebrow,
+    .tag {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .card,
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .flow {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .step {
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      background: #fff7ee;
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    code, pre {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    pre {
+      margin: 14px 0 0;
+      padding: 16px;
+      overflow-x: auto;
+      background: #231f1a;
+      color: #f7f1e8;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      letter-spacing: 0.03em;
+      margin-top: 8px;
+    }
+
+    .ok {
+      background: rgba(47, 107, 79, 0.12);
+      color: var(--good);
+    }
+
+    .warn {
+      background: rgba(139, 90, 16, 0.12);
+      color: var(--warn);
+    }
+
+    .footer {
+      margin-top: 22px;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Current Build Snapshot</span>
+      <h1>Booking Service</h1>
+      <p>
+        This project is a lightweight AWS serverless booking backend built around
+        two Lambda handlers, a DynamoDB table named <code>Bookings</code>, and a
+        DynamoDB Stream consumer for post-insert processing.
+      </p>
+      <p>
+        What exists today is the core booking write/read path, basic packaging,
+        and a placeholder stream analysis step. It is functional as a prototype,
+        but it is still missing validation, routing hardening, infra definitions,
+        and production-grade controls.
+      </p>
+      <div class="summary">
+        <div class="metric">
+          <strong>2</strong>
+          Lambda handlers
+        </div>
+        <div class="metric">
+          <strong>1</strong>
+          DynamoDB table target
+        </div>
+        <div class="metric">
+          <strong>2</strong>
+          packaged zip artifacts
+        </div>
+        <div class="metric">
+          <strong>1</strong>
+          dependency: <code>aws-sdk</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>What We Built</h2>
+        <p class="tag">Application Layer</p>
+        <ul>
+          <li><code>index.js</code> exposes the main Lambda handler.</li>
+          <li><code>POST</code> requests create a booking item in DynamoDB.</li>
+          <li><code>GET</code> requests query bookings by <code>userId</code>.</li>
+          <li>Booking items use <code>PK = USER#{userId}</code> and <code>SK = BOOKING#{timestamp}</code>.</li>
+          <li>Status is hardcoded to <code>CONFIRMED</code>.</li>
+        </ul>
+        <span class="status ok">Prototype path works</span>
+      </article>
+
+      <article class="card">
+        <h2>Stream Processing</h2>
+        <p class="tag">Event Consumer</p>
+        <ul>
+          <li><code>stream_handler.js</code> receives DynamoDB Stream records.</li>
+          <li>It only reacts to <code>INSERT</code> events.</li>
+          <li>New DynamoDB images are unmarshalled into plain JS objects.</li>
+          <li>A random <code>riskScore</code> is generated as a placeholder for downstream logic.</li>
+        </ul>
+        <span class="status warn">Business logic is mocked</span>
+      </article>
+    </section>
+
+    <section class="stack">
+      <article class="card">
+        <h2>Request Flow</h2>
+        <div class="flow">
+          <div class="step">
+            <strong>1. Client calls booking Lambda</strong>
+            <p>The handler expects an API Gateway HTTP event and branches on <code>event.requestContext.http.method</code>.</p>
+          </div>
+          <div class="step">
+            <strong>2. POST creates a booking</strong>
+            <p>The request body is parsed, a booking key is generated with <code>Date.now()</code>, and the item is stored in DynamoDB.</p>
+          </div>
+          <div class="step">
+            <strong>3. GET reads user bookings</strong>
+            <p>The handler uses <code>queryStringParameters.userId</code> to query all bookings for a partition key.</p>
+          </div>
+          <div class="step">
+            <strong>4. DynamoDB Stream fires</strong>
+            <p>New inserts trigger the second Lambda, which logs the booking and computes a temporary risk score.</p>
+          </div>
+        </div>
+      </article>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Existing Assets</h2>
+          <ul>
+            <li><code>index.js</code>: API-facing Lambda handler.</li>
+            <li><code>stream_handler.js</code>: DynamoDB Stream consumer.</li>
+            <li><code>package.json</code>: CommonJS project with <code>aws-sdk</code>.</li>
+            <li><code>function.zip</code>: packaged main function artifact.</li>
+            <li><code>stream-function.zip</code>: packaged stream function artifact.</li>
+            <li><code>trust-policy.json</code>: Lambda assume-role trust policy.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>What Is Missing</h2>
+          <ul>
+            <li>No input validation for <code>userId</code> or <code>eventId</code>.</li>
+            <li>No route/path check, only HTTP method branching.</li>
+            <li>No infrastructure-as-code for Lambda, API Gateway, or DynamoDB.</li>
+            <li>No auth, rate limiting, retries, or idempotency.</li>
+            <li>No tests and no local development scripts.</li>
+            <li>No real risk model or downstream processing persistence.</li>
+          </ul>
+        </article>
+      </section>
+
+      <article class="card">
+        <h2>Representative Data Shape</h2>
+        <pre>{
+  "PK": "USER#123",
+  "SK": "BOOKING#1711267200000",
+  "eventId": "EVT-456",
+  "status": "CONFIRMED"
+}</pre>
+      </article>
+
+      <article class="card">
+        <h2>Example API Usage</h2>
+        <pre>POST /book
+{
+  "userId": "123",
+  "eventId": "EVT-456"
+}
+
+GET /book?userId=123</pre>
+      </article>
+    </section>
+
+    <section class="card footer">
+      <h2>Assessment</h2>
+      <p>
+        The current project is a valid early-stage booking-service skeleton. The
+        core read/write flow is present, the stream hook is wired conceptually,
+        and deployable zip artifacts already exist. The next logical step would
+        be to turn this into a real service by adding validation, table/index
+        definitions, deployment config, and actual stream-side decisioning.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
